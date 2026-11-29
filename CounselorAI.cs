@@ -8,26 +8,26 @@ public class CounselorAI : MonoBehaviour
     //public StateManager stateManager;
     public Image faceImage;
 
-    [Header("±íÇéÍ¼Æ¬")]
-    public Sprite defensiveSprite; // ·À±¸
-    public Sprite neutralSprite;   // »ººÍ
-    public Sprite openSprite;      // ¿ª·Å
+    [Header("è¡¨æƒ…å›¾ç‰‡")]
+    public Sprite defensiveSprite; // é˜²å¤‡
+    public Sprite neutralSprite;   // ç¼“å’Œ
+    public Sprite openSprite;      // å¼€æ”¾
 
     public void UpdateExpression(ClientState s)
     {
 
-        // Âß¼­ÅÐ¶Ï£ºË­µÄÓÅÏÈ¼¶×î¸ß£¿
-        // 1. Èç¹û½¹ÂÇºÜ¸ß ÇÒ ÐÅÈÎºÜµÍ -> ·À±¸
+        // é€»è¾‘åˆ¤æ–­ï¼šè°çš„ä¼˜å…ˆçº§æœ€é«˜
+        // 1. å¦‚æžœç„¦è™‘å¾ˆé«˜ ä¸” ä¿¡ä»»å¾ˆä½Ž -> é˜²å¤‡
         if (s.anxiety > 0.6f || s.trust < 0.4f)
         {
             faceImage.sprite = defensiveSprite;
         }
-        // 2. Èç¹ûÐÅÈÎºÜ¸ß ÇÒ ¿ª·Å¶ÈºÜ¸ß -> ¿ª·Å
+        // 2. å¦‚æžœä¿¡ä»»å¾ˆé«˜ ä¸” å¼€æ”¾åº¦å¾ˆé«˜ -> å¼€æ”¾
         else if (s.trust > 0.65f && s.openness > 0.6f)
         {
             faceImage.sprite = openSprite;
         }
-        // 3. ÆäËûÇé¿ö£¨±ÈÈçÐÅÈÎÖÐµÈ£¬½¹ÂÇÏÂ½µÁË£© -> »ººÍ
+        // 3. å…¶ä»–æƒ…å†µï¼ˆæ¯”å¦‚ä¿¡ä»»ä¸­ç­‰ï¼Œç„¦è™‘ä¸‹é™äº†ï¼‰ -> ç¼“å’Œ
         else
         {
             faceImage.sprite = neutralSprite;

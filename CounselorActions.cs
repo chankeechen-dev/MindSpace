@@ -24,8 +24,8 @@ public class CounselorActions : MonoBehaviour
     public BaselineNPC baselineNPC;
 
 
-    public GeminiCognitiveNPC geminiNPC; // ÍÏ GameManager ½øÈ¥
-    //public BaselineNPC baselineNPC;      // ÍÏ GameManager ½øÈ¥
+    public GeminiCognitiveNPC geminiNPC; 
+    //public BaselineNPC baselineNPC;   
 
     public GameObject newSessionAnimation;
 
@@ -36,7 +36,7 @@ public class CounselorActions : MonoBehaviour
 
     public MyLogger logger;
 
-    // ¹²Çé£º½µµÍ½¹ÂÇ£¬ÌáÉıĞÅÈÎºÍ¿ª·Å¶È
+    // å…±æƒ…ï¼šé™ä½ç„¦è™‘ï¼Œæå‡ä¿¡ä»»å’Œå¼€æ”¾åº¦
     public void Empathy()
     {
         stateManager.UpdateState(-0.15f, +0.2f, +0.15f);
@@ -49,7 +49,7 @@ public class CounselorActions : MonoBehaviour
         TriggerResponse("empathy");
     }
 
-    // ÆÀÅĞ£ºÌáÉı½¹ÂÇ£¬½µµÍĞÅÈÎºÍ¿ª·Å¶È
+    // è¯„åˆ¤ï¼šæå‡ç„¦è™‘ï¼Œé™ä½ä¿¡ä»»å’Œå¼€æ”¾åº¦
     public void Judge()
     {
         stateManager.UpdateState(+0.1f, -0.2f, -0.15f);
@@ -60,7 +60,7 @@ public class CounselorActions : MonoBehaviour
         TriggerResponse("judge");
     }
 
-    // ¸ø½¨Òé£ºĞÅÈÎµÍÊ±ÊÊµÃÆä·´£¬ĞÅÈÎ¸ßÊ±ÓĞĞ§
+    // ç»™å»ºè®®ï¼šä¿¡ä»»ä½æ—¶é€‚å¾—å…¶åï¼Œä¿¡ä»»é«˜æ—¶æœ‰æ•ˆ
     public void GiveAdvice()
     {
         if (stateManager.currentState.trust < 0.4f)
@@ -77,7 +77,7 @@ public class CounselorActions : MonoBehaviour
         TriggerResponse("advice");
     }
 
-    // ÌáÎÊ£ºÌáÉı¿ª·Å¶È
+    // æé—®ï¼šæå‡å¼€æ”¾åº¦
     public void AskQuestion()
     {
         stateManager.UpdateState(0f, +0.05f, +0.1f);
@@ -108,32 +108,32 @@ public class CounselorActions : MonoBehaviour
     }
 
 
-    // ĞÂÔöµÄµ­³ö¶¯»­Ğ­³Ì
+    // æ–°å¢çš„æ·¡å‡ºåŠ¨ç”»åç¨‹
     private IEnumerator FadeOutImage(GameObject targetImage, float duration)
     {
-        // 1. ³¢ÊÔ»ñÈ¡ CanvasGroup£¬Èç¹ûÃ»ÓĞ¾Í×Ô¶¯¼ÓÒ»¸ö
+        // 1. å°è¯•è·å– CanvasGroupï¼Œå¦‚æœæ²¡æœ‰å°±è‡ªåŠ¨åŠ ä¸€ä¸ª
         CanvasGroup cg = targetImage.GetComponent<CanvasGroup>();
         if (cg == null)
         {
             cg = targetImage.AddComponent<CanvasGroup>();
         }
 
-        // 2. È·±£Ò»¿ªÊ¼ÊÇÍêÈ«²»Í¸Ã÷µÄ (Alpha = 1)
+        // 2. ç¡®ä¿ä¸€å¼€å§‹æ˜¯å®Œå…¨ä¸é€æ˜çš„ (Alpha = 1)
         cg.alpha = 1f;
 
-        // 3. È·±£Í¼Æ¬´¦ÓÚ¼¤»î×´Ì¬
+        // 3. ç¡®ä¿å›¾ç‰‡å¤„äºæ¿€æ´»çŠ¶æ€
         targetImage.SetActive(true);
 
         float currentTime = 0f;
         while (currentTime < duration)
         {
             currentTime += Time.deltaTime;
-            // Ê¹ÓÃ Mathf.Lerp Æ½»¬²åÖµ£¬´Ó 1 ÂıÂı±äµ½ 0
+            // ä½¿ç”¨ Mathf.Lerp å¹³æ»‘æ’å€¼ï¼Œä» 1 æ…¢æ…¢å˜åˆ° 0
             cg.alpha = Mathf.Lerp(1f, 0f, currentTime / duration);
-            yield return null; // µÈ´ıÏÂÒ»Ö¡
+            yield return null; // ç­‰å¾…ä¸‹ä¸€å¸§
         }
 
-        // 4. ¶¯»­½áÊøºó£¬°ÑÍ¸Ã÷¶È³¹µ×ÉèÎª 0£¬²¢Òş²ØÎïÌå
+        // 4. åŠ¨ç”»ç»“æŸåï¼ŒæŠŠé€æ˜åº¦å½»åº•è®¾ä¸º 0ï¼Œå¹¶éšè—ç‰©ä½“
         cg.alpha = 0f;
         targetImage.SetActive(false);
     }
@@ -144,7 +144,7 @@ public class CounselorActions : MonoBehaviour
     {
         if (!isCognitiveMode)
         {
-            // »ùÏßÄ£Ê½×ß´«Í³ËÀ°å¶Ô»°
+            // åŸºçº¿æ¨¡å¼èµ°ä¼ ç»Ÿæ­»æ¿å¯¹è¯
             //FindObjectOfType<DialogueUI>().SetText(baselineNPC.GetOpeningLine());
 
             var dialogueUI = FindObjectOfType<DialogueUI>();
@@ -153,7 +153,7 @@ public class CounselorActions : MonoBehaviour
         }
         else
         {
-            // ÈÏÖªÄ£Ê½×ß Gemini ´óÄ£ĞÍ
+            // è®¤çŸ¥æ¨¡å¼èµ° Gemini å¤§æ¨¡å‹
             geminiNPC.GenerateResponse(stateManager.currentState, "", true);
         }
     }
@@ -164,13 +164,13 @@ public class CounselorActions : MonoBehaviour
         
         if (!isCognitiveMode)
         {
-            // »ùÏßÄ£Ê½
+            // åŸºçº¿æ¨¡å¼
             ShowResponse(action);
             //FindObjectOfType<DialogueUI>().SetText(baselineNPC.GetResponseLine(action));
         }
         else
         {
-            // ÈÏÖªÄ£Ê½×ß Gemini ´óÄ£ĞÍ
+            // è®¤çŸ¥æ¨¡å¼èµ° Gemini å¤§æ¨¡å‹
             geminiNPC.GenerateResponse(stateManager.currentState, action, false);
         }
 

@@ -10,7 +10,7 @@ public class StateUI : MonoBehaviour
 
 
     [Header("Anxiety UI")]
-    public Slider anxietySlider; // Èç¹ûÄãÓÃµÄÊÇ Slider
+    public Slider anxietySlider; 
     public TextMeshProUGUI anxietyText;
 
     [Header("Trust UI")]
@@ -46,13 +46,13 @@ public class StateUI : MonoBehaviour
     //}
 
 
-    // Í³Ò»´¦Àí½ø¶ÈÌõ¸üĞÂºÍ°Ù·Ö±ÈÎÄ×Ö
+    // ç»Ÿä¸€å¤„ç†è¿›åº¦æ¡æ›´æ–°å’Œç™¾åˆ†æ¯”æ–‡å­—
     private void UpdateUIElement(float value, Slider slider, TextMeshProUGUI text)
     {
-        // ¸üĞÂ½ø¶ÈÌõ (Slider »ò Image ¶şÑ¡Ò»£¬¿´Äãµ±³õÔõÃ´½¨µÄ)
+        // æ›´æ–°è¿›åº¦æ¡
         if (slider != null) slider.value = value;
 
-        // ¸üĞÂÓÒ²àµÄ°Ù·Ö±ÈÎÄ×Ö
+        // æ›´æ–°å³ä¾§çš„ç™¾åˆ†æ¯”æ–‡å­—
         if (text != null) text.text = $"{Mathf.RoundToInt(value * 100)}%";
     }
 
@@ -65,13 +65,13 @@ public class StateUI : MonoBehaviour
 
 
 
-        // 1. ¸üĞÂ Anxiety
+        // 1. æ›´æ–° Anxiety
         UpdateUIElement(s.anxiety, anxietySlider, anxietyText);
 
-        // 2. ¸üĞÂ Trust
+        // 2. æ›´æ–° Trust
         UpdateUIElement(s.trust, trustSlider, trustText);
 
-        // 3. ¸üĞÂ Openness
+        // 3. æ›´æ–° Openness
         UpdateUIElement(s.openness, opennessSlider, opennessText);
 
         sessionText.text = $"Session: {s.sessionCount}";

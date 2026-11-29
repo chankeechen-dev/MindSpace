@@ -1,0 +1,15 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+public class DialogueUI : MonoBehaviour
+{
+    public TextMeshProUGUI dialogueText;
+
+    public void SetText(string text)
+    {
+        if (dialogueText != null)
+            dialogueText.text = text;
+    }
+}
